@@ -3,7 +3,8 @@
 # Any other exit stops the container, and CapRover restarts it.
 
 # update now, so the node does not restart ~20 s after boot; bounded and non-fatal (exit 2 = already up to date)
-timeout 300 freenet update || echo "freenet update: exit $?, starting the installed version"
+timeout 300 freenet update; code=$?
+[ "$code" -eq 0 ] || [ "$code" -eq 2 ] || echo "freenet update: exit $code, starting the installed version"
 
 while true; do
   # the node's per-callsite rate-limit notices are ~10 lines/30 s of noise; process substitution keeps freenet's own exit code in $?
